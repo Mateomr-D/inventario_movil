@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas - Inventario de Celulares</title>
+    <link rel="stylesheet" href="/static/css/estilos.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Repuestos Celulares</h3>
+                <h2>📊 Estadísticas</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/panel" class="nav-link">
+                        <span class="nav-icon">🏠</span>
+                        <span>Inicio</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/estadisticas" class="nav-link activo">
+                        <span class="nav-icon">📊</span>
+                        <span>Estadística</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP BAR -->
+            <div class="top-bar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Buscar...">
+                </div>
+                <div class="user-info">
+                    <span class="user-name">MovilShop</span>
+                    <div class="user-avatar">M</div>
+                </div>
+            </div>
+
+            <!-- CONTENT AREA -->
+            <div class="content-area">
+                <h1 class="page-title">Panel de Estadísticas</h1>
+
+                <!-- Mensaje de estado -->
+                <div id="estado-mensaje" class="estado-mensaje"></div>
+
+                <!-- Aquí se cargan dinámicamente todos los gráficos de cada CSV -->
+                <div id="contenedor-graficos">
+                    <!-- Los gráficos se generan automáticamente con JavaScript -->
+                </div>
+
+                <!-- Botón para volver al panel -->
+                <div style="text-align:center; margin-top:30px;">
+                    <a href="/panel" class="boton-secundario" style="text-decoration:none;">
+                        ← Volver al Panel de Control
+                    </a>
+                    <a href="/login" class="boton-secundario" style="text-decoration:none;">
+                        ← Volver login
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

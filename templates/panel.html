@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Inventario de Celulares</title>
+    <link rel="stylesheet" href="/static/css/estilos.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Repuestos Celulares</h3>
+                <h2>📱 Menu Principal</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/panel" class="nav-link activo">
+                        <span class="nav-icon">🏠</span>
+                        <span>Inicio</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/estadisticas" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        <span>Estadística</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP BAR -->
+            <div class="top-bar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Buscar...">
+                </div>
+                <div class="user-info">
+                    <span class="user-name">MovilShop</span>
+                    <div class="user-avatar">M</div>
+                </div>
+            </div>
+
+            <!-- CONTENT AREA -->
+            <div class="content-area">
+                <h1 class="page-title">Panel de Control de Datos</h1>
+
+                <!-- Mensaje de estado -->
+                <div id="estado-mensaje" class="estado-mensaje"></div>
+
+                <!-- CARDS DE ESTADÍSTICAS RÁPIDAS -->
+                <div class="cards-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Ventas Hoy</div>
+                        <div class="stat-value purple">$1,250.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Valor Stock</div>
+                        <div class="stat-value green">${{ "{:,.2f}".format(stats.valor_stock_total) if stats.valor_stock_total else "28,450.00" }}</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">En Camino (Pedidos)</div>
+                        <div class="stat-value orange">{{ stats.en_camino if stats.en_camino else "5" }}</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Archivos Cargados</div>
+                        <div class="stat-value">{{ stats.archivos_cargados }}</div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN PRINCIPAL -->
+                <div class="section-grid">
+                    <!-- Gráfico de Ventas y Stock -->
+                    <div class="panel-section">
+                        <div class="section-title">📈 Ventas y Stock</div>
+                        <div style="height:250px;">
+                            <canvas id="chart-ventas-stock"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Importación de Datos -->
+                    <div class="panel-section">
+                        <div class="section-title">📤 Importación de Datos</div>
+
+                        <div class="upload-area" id="upload-area">
+                            <div class="upload-icon">📁</div>
+                            <p class="upload-text">Arrastra y suelta un archivo CSV aquí</p>
+                            <p class="upload-hint">o haz clic para seleccionar</p>
+                            <button class="boton-cargar">Cargar Archivo CSV</button>
+                        </div>
+                        <input type="file" id="file-input" accept=".csv" style="display:none;">
+
+                        <div style="margin-top:20px;">
+                            <div class="section-title" style="font-size:14px; margin-bottom:10px;">
+                                Últimos Archivos Cargados
+                            </div>
+                            <table class="tabla-archivos">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Fecha</th>
+                                        <th>Hora</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-archivos">
+                                    {% if archivos %}
+                                        {% for archivo in archivos %}
+                                        <tr>
+                                            <td><span class="archivo-nombre">{{ archivo.nombre }}</span></td>
+                                            <td>{{ archivo.fecha }}</td>
+                                            <td>{{ archivo.hora }}</td>
+                                            <td><span class="archivo-tag tag-csv">{{ archivo.filas }} filas</span></td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="4" style="text-align:center; color:#999; padding:20px;">
+                                                No hay archivos cargados aún
+                                            </td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón para ir a Estadísticas -->
+                <div style="text-align:center; margin-top:30px;">
+                    <a href="/estadisticas" class="boton-primario" style="display:inline-block; width:auto; padding:14px 30px; text-decoration:none;">
+                        📊 Ver Estadísticas Detalladas
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
